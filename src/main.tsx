@@ -1565,14 +1565,96 @@ function buildSkuDeliveryPackage(profiles: LocalSkuProfile[], gallery: GalleryIt
 }
 
 function parseJsonObject<T>(raw: string): T {
-  let text = raw.trim();
-  if (text.startsWith('```')) {
-    text = text.replace(/^```[a-zA-Z]*\s*/, '').replace(/\s*```$/, '').trim();
+  const text = raw.trim();
+  const excerpt = text.replace(/\s+/g, ' ').slice(0, 200);
+
+  // 去掉 markdown 代码围栏标记（无论出现在开头还是说明文字之后）
+  const stripCodeFences = (value: string): string => value.replace(/```[a-zA-Z]*\s*/g, '').trim();
+
+  // 从 start 处的 '{' 开始做大括号配平扫描（跳过字符串内的括号与转义），
+  // 返回首个完整顶层对象文本；配不平（被截断）返回 null
+  const extractBalancedObject = (value: string, start: number): string | null => {
+    let depth = 0;
+    let quote = '';
+    let escaped = false;
+    for (let i = start; i < value.length; i += 1) {
+      const ch = value[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === quote) quote = '';
+        continue;
+      }
+      if (ch === '"' || ch === "'") { quote = ch; continue; }
+      if (ch === '{') depth += 1;
+      else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) return value.slice(start, i + 1);
+      }
+    }
+    return null;
+  };
+
+  // 常见非标准 JSON 修复：中文引号、单引号字符串、无引号键名、尾随逗号
+  const repairJsonText = (value: string): string => {
+    let result = value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
+    // 单引号字符串转双引号（双引号字符串内部原样保留）
+    let converted = '';
+    let inDouble = false;
+    let inSingle = false;
+    let escaped = false;
+    for (let i = 0; i < result.length; i += 1) {
+      const ch = result[i];
+      if (inSingle) {
+        if (escaped) { converted += ch === "'" ? "'" : `\\${ch}`; escaped = false; continue; }
+        if (ch === '\\') { escaped = true; continue; }
+        if (ch === "'") { converted += '"'; inSingle = false; continue; }
+        converted += ch === '"' ? '\\"' : ch;
+        continue;
+      }
+      if (inDouble) {
+        converted += ch;
+        if (escaped) escaped = false;
+        else if (ch === '\\') escaped = true;
+        else if (ch === '"') inDouble = false;
+        continue;
+      }
+      if (ch === "'") { converted += '"'; inSingle = true; continue; }
+      if (ch === '"') inDouble = true;
+      converted += ch;
+    }
+    result = converted;
+    result = result.replace(/([{,]\s*)([A-Za-z_$][\w$-]*)(\s*:)/g, '$1"$2"$3');
+    result = result.replace(/,(\s*[}\]])/g, '$1');
+    return result;
+  };
+
+  // 1) 严格路径优先：原文直接解析
+  try {
+    return JSON.parse(text) as T;
+  } catch { /* 继续走提取 */ }
+
+  // 2) 剥围栏后解析
+  const unfenced = stripCodeFences(text);
+  if (unfenced !== text) {
+    try {
+      return JSON.parse(unfenced) as T;
+    } catch { /* 继续走提取 */ }
   }
-  const first = text.indexOf('{');
-  const last = text.lastIndexOf('}');
-  if (first < 0 || last <= first) throw new Error('AI 返回内容不是有效 JSON');
-  return JSON.parse(text.slice(first, last + 1)) as T;
+
+  // 3) 逐个 '{' 起点配平截取首个完整对象，先原样解析、失败再修复后解析
+  for (let start = unfenced.indexOf('{'); start >= 0; start = unfenced.indexOf('{', start + 1)) {
+    const candidate = extractBalancedObject(unfenced, start);
+    if (!candidate) continue;
+    try {
+      return JSON.parse(candidate) as T;
+    } catch { /* 试修复 */ }
+    try {
+      return JSON.parse(repairJsonText(candidate)) as T;
+    } catch { /* 换下一个起点 */ }
+  }
+
+  throw new Error(`AI 返回内容不是有效 JSON，模板结构解析失败。返回内容摘要：${excerpt}`);
 }
 
 function loadBrowserImage(dataUrl: string): Promise<HTMLImageElement> {
@@ -4222,6 +4304,9 @@ function DetailModule() {
         throw new Error(res.error || '视觉模型没有返回模板结构');
       }
       const parsed = parseJsonObject<any>(res.text);
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.screens) || parsed.screens.length === 0) {
+        throw new Error(`AI 返回的模板结构缺少 screens 页面列表，无法生成预设。返回内容摘要：${res.text.trim().replace(/\s+/g, ' ').slice(0, 200)}`);
+      }
       const nextPreset = createDetailPresetFromAnalysis(parsed);
       addCustomDetailPreset(nextPreset);
       setPresetId(nextPreset.id);

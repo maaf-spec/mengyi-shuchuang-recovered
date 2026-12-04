@@ -112,34 +112,34 @@ export function buildIndoorShootPrompt(args: {
   fitPrompt?: string;
 }): string {
   const sceneMap: Record<string, string> = {
-    studio: 'professional baby apparel studio, seamless soft backdrop, softbox key light, clean warm commercial set, age-appropriate safe posing surface',
-    apartment: 'bright nursery or family living room, soft window light, clean play mat, safe rounded props, realistic parent-child home atmosphere',
-    showroom: 'premium baby clothing showroom, neat low racks, soft textured wall, warm controlled lighting, no unsafe displays',
-    cafe: 'quiet parent-child lifestyle space, warm practical lights, safe seating and rounded props, natural family atmosphere',
-    kids: 'clean baby studio or playful nursery set, soft safe props, warm daylight, parent-friendly ecommerce tone'
+    studio: 'professional apparel studio, seamless soft backdrop, softbox key light, clean warm commercial set, clean and tidy posing surface',
+    apartment: 'bright family living room, soft window light, clean furnishings, soft rounded props, realistic family home atmosphere',
+    showroom: 'premium clothing showroom, neat racks, soft textured wall, warm controlled lighting, tidy displays',
+    cafe: 'quiet family lifestyle space, warm practical lights, comfortable seating and rounded props, natural family atmosphere',
+    kids: 'clean studio or playful indoor set, soft props, warm daylight, friendly ecommerce tone'
   };
   const realismMap: Record<string, string> = {
-    commercial: 'realistic baby/toddler commercial photography, usable for ecommerce hero images',
-    natural: 'natural baby/toddler candid feeling, age-appropriate relaxed movement, real camera imperfections kept subtle',
-    editorial: 'premium baby apparel editorial mood, refined composition, gentle age-appropriate pose and styling',
+    commercial: 'realistic commercial photography, usable for ecommerce hero images',
+    natural: 'natural candid feeling, relaxed natural movement, real camera imperfections kept subtle',
+    editorial: 'premium apparel editorial mood, refined composition, natural pose and styling',
     ecommerce: 'clear product-first ecommerce image, garment readability and accurate fit are highest priority'
   };
-  const model = args.modelProfile.trim() || 'use a realistic 0-3-year-old Asian baby or toddler matching the garment size; age-appropriate head-to-body ratio, face, hands, movement and posture; never adult-like';
+  const model = args.modelProfile.trim() || 'use a realistic Asian model matching the garment and its target wearer; true-to-life body proportions, face, hands, movement and posture; natural, decent and never exaggerated';
   const custom = args.customPrompt.trim() ? `\nADDITIONAL DIRECTION: ${args.customPrompt.trim()}` : '';
   const detail = args.detailPrompt ? `\n\n${args.detailPrompt}` : '';
   const fit = args.fitPrompt ? `\n\n${args.fitPrompt}` : '';
   const grid = args.mode === 'grid9'
-    ? '\nOUTPUT FORMAT: one single 3x3 grid contact sheet, nine different age-appropriate indoor poses/camera framings in separate panels, same baby/toddler, same garment, consistent face/body/proportions, no text labels.'
-    : '\nOUTPUT FORMAT: one complete high-end baby apparel indoor photograph.';
+    ? '\nOUTPUT FORMAT: one single 3x3 grid contact sheet, nine different indoor poses/camera framings in separate panels, same model, same garment, consistent face/body/proportions, no text labels.'
+    : '\nOUTPUT FORMAT: one complete high-end apparel indoor photograph.';
 
-  return `[INDOOR REALISTIC BABY APPAREL SHOOT TASK]
+  return `[INDOOR REALISTIC APPAREL SHOOT TASK]
 Use the uploaded garment/product reference as the visual authority.
 GARMENT CONSISTENCY: preserve exact category, color, fabric texture, print, pattern scale, silhouette, trims, buttons, zipper, stitching, collar, cuff, hem and all visible construction details.
 MODEL CONTROL: ${model}
 SCENE: ${sceneMap[args.scene] || sceneMap.studio}
 REALISM: ${realismMap[args.realism] || realismMap.commercial}
 LIGHTING: realistic indoor lighting, correct shadows, no plastic skin, no distorted hands, no extra limbs, no watermark, no platform logo.
-  BABY SAFETY: match posture to the visible age and development stage. Newborns must not stand; crawlers and toddlers must use stable, safe actions. No sharp objects, tiny detachable props, long loose cords or adult styling.
+  POSE & SAFETY: keep poses natural, stable and appropriate to the model and scene. No sharp objects, tiny detachable props, long loose cords or inappropriate styling.
   COMPOSITION: garment fit, comfort allowance and selling points must be clearly visible; avoid hiding key details with props, hair, hands or extreme crop.
 Aspect ratio: ${args.ratio}.${grid}${custom}${fit}${detail}`;
 }
@@ -155,35 +155,35 @@ export function buildOutdoorShootPrompt(args: {
   fitPrompt?: string;
 }): string {
   const sceneMap: Record<string, string> = {
-    street: 'quiet parent-child community street, clean storefronts, stroller-friendly walkway, natural baby lifestyle photography',
-    garden: 'safe garden or park lawn, soft greenery, controlled natural daylight, fresh parent-child atmosphere',
-    campus: 'kindergarten entrance or parent-child courtyard, clean architecture, safe daily outing setting',
-    resort: 'family resort garden or calm beach-side walkway, bright relaxed parent-child mood, wind controlled gently',
-    trail: 'flat safe grass path, soft natural texture, age-appropriate toddler activity context, breathable daylight'
+    street: 'quiet community street, clean storefronts, pedestrian-friendly walkway, natural lifestyle photography',
+    garden: 'garden or park lawn, soft greenery, controlled natural daylight, fresh family atmosphere',
+    campus: 'community entrance or family courtyard, clean architecture, relaxed daily outing setting',
+    resort: 'family resort garden or calm beach-side walkway, bright relaxed mood, wind controlled gently',
+    trail: 'flat grass path, soft natural texture, relaxed outdoor activity context, breathable daylight'
   };
   const realismMap: Record<string, string> = {
-    commercial: 'commercial baby apparel outdoor realism, polished but believable',
-    natural: 'natural parent-child snapshot feeling, age-appropriate relaxed movement and real-world lighting',
-    editorial: 'baby apparel editorial outdoor story, gentle cinematic depth and refined composition',
+    commercial: 'commercial apparel outdoor realism, polished but believable',
+    natural: 'natural snapshot feeling, relaxed natural movement and real-world lighting',
+    editorial: 'apparel editorial outdoor story, gentle cinematic depth and refined composition',
     ecommerce: 'product-first outdoor ecommerce image, garment details remain readable'
   };
-  const model = args.modelProfile.trim() || 'use a realistic 0-3-year-old Asian baby or toddler matching the garment size; age-appropriate body proportions, gait, face and hands; never adult-like';
+  const model = args.modelProfile.trim() || 'use a realistic Asian model matching the garment and its target wearer; true-to-life body proportions, gait, face and hands; natural and never exaggerated';
   const custom = args.customPrompt.trim() ? `\nADDITIONAL DIRECTION: ${args.customPrompt.trim()}` : '';
   const detail = args.detailPrompt ? `\n\n${args.detailPrompt}` : '';
   const fit = args.fitPrompt ? `\n\n${args.fitPrompt}` : '';
   const grid = args.mode === 'grid9'
-    ? '\nOUTPUT FORMAT: one single 3x3 grid contact sheet, nine safe outdoor shot variations with different full-body, half-body and detail framings, same baby/toddler and garment across all panels, no text labels.'
-    : '\nOUTPUT FORMAT: one complete high-end baby apparel outdoor photograph.';
+    ? '\nOUTPUT FORMAT: one single 3x3 grid contact sheet, nine outdoor shot variations with different full-body, half-body and detail framings, same model and garment across all panels, no text labels.'
+    : '\nOUTPUT FORMAT: one complete high-end apparel outdoor photograph.';
 
-  return `[OUTDOOR BABY APPAREL LOCATION SHOOT TASK]
+  return `[OUTDOOR APPAREL LOCATION SHOOT TASK]
 Use the uploaded garment/product reference as the visual authority.
 GARMENT CONSISTENCY: preserve exact category, color, fabric texture, print, pattern scale, silhouette, trims, buttons, zipper, stitching, collar, cuff, hem and all visible construction details.
 MODEL CONTROL: ${model}
 LOCATION: ${sceneMap[args.scene] || sceneMap.street}
 REALISM: ${realismMap[args.realism] || realismMap.commercial}
 LIGHTING: believable outdoor light, correct ambient shadows, no over-processed HDR, no distorted hands, no extra limbs, no watermark, no platform logo.
-  BABY SAFETY: use only age-appropriate standing, walking, sitting or supported poses. No traffic exposure, climbing, running hazards, sharp objects, tiny detachable props or adult styling.
-  COMPOSITION: show the garment in real baby/toddler wearing conditions while keeping product features clear; avoid excessive blur or crop.
+  POSE & SAFETY: use only natural standing, walking or sitting poses. No traffic exposure, climbing hazards, sharp objects, tiny detachable props or inappropriate styling.
+  COMPOSITION: show the garment in real wearing conditions while keeping product features clear; avoid excessive blur or crop.
 Aspect ratio: ${args.ratio}.${grid}${custom}${fit}${detail}`;
 }
 
@@ -199,7 +199,7 @@ export function buildRetouchStudioPrompt(args: {
 }): string {
   const modeMap: Record<string, string> = {
     polish: 'AI commercial retouching: improve lighting, skin, fabric neatness, color accuracy and product texture while preserving the original subject and garment.',
-    replace: 'baby/toddler model replacement or model-worn reconstruction: keep the garment design exactly, place it on a realistic age-appropriate 0-3-year-old model while preserving fit logic, seams, print and fabric behavior.',
+    replace: 'model replacement or model-worn reconstruction: keep the garment design exactly, place it on a realistic model matching the garment and its target wearer while preserving fit logic, seams, print and fabric behavior.',
     grid9: 'nine-grid retouching: generate one 3x3 grid of nine polished commercial variations with consistent garment identity and controlled pose changes.',
     local: 'localized redraw: modify only the requested local area or issue while preserving all unrelated image regions and product details.'
   };
@@ -213,7 +213,7 @@ export function buildRetouchStudioPrompt(args: {
   return `[RETOUCH STUDIO COMMERCIAL EDIT TASK]
 TASK MODE: ${modeMap[args.mode] || modeMap.polish}
 PRODUCT LOCK: uploaded garment/product is the authority. Do not change category, color, pattern, fabric texture, construction, trims, logo/print placement, buttons, zippers, pockets, collar, cuff or hem unless explicitly requested.
-QUALITY: high-end baby apparel ecommerce retouching, clean commercial lighting, age-appropriate baby/toddler anatomy, natural hands and feet, refined fabric drape, no adultized proportions, no watermark, no platform logo.
+QUALITY: high-end apparel ecommerce retouching, clean commercial lighting, true-to-life model anatomy, natural hands and feet, refined fabric drape, realistic proportions, no watermark, no platform logo.
 EDIT DISCIPLINE: remove obvious defects, wrinkles, noise, bad shadows, distorted fabric and background distractions, but keep intentional garment construction and design features.
 Aspect ratio: ${args.ratio}.${model}${pose}${expression}${custom}${fit}${detail}`;
 }
@@ -228,7 +228,7 @@ export function buildDesignerPrompt(args: {
   fitPrompt?: string;
 }): string {
   const custom = args.customPrompt.trim() ? `\nAdditional requirements: ${args.customPrompt.trim()}` : '';
-  const category = args.category.trim() || '0-3-year-old baby garment';
+  const category = args.category.trim() || 'family basics garment';
   const modelControl = args.modelProfile?.trim()
     ? `[MODEL / WEARING CONTROL]
 Preferred model or wearing presentation: ${args.modelProfile.trim()}
@@ -240,29 +240,29 @@ Use this only for model-worn concept, styling or series images. Do not inject a 
 
   switch (args.task) {
     case 'series':
-      return `0-3-year-old baby apparel series extension task. Reference garments are provided.
+      return `Apparel series extension task. Reference garments are provided.
 Analyze uploaded references for style DNA, color palette, fabric feeling, silhouette language, decorative elements, pattern motifs, trims, and design vocabulary.
 Design a new ${category} that clearly belongs to the same series but is not a direct copy.
 STRICT VISUAL MATCHING: if references are flat-lay, output flat-lay; if references show models wearing garments, output model-worn fashion. Do not mix formats.
 Keep collection identity, color harmony, material feeling and design language. No text, no labels, no logo, no watermark. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'inspiration':
-      return `Baby apparel inspiration design board task for ages 0-3. Reference inspiration images are provided.
+      return `Apparel inspiration design board task. Reference inspiration images are provided.
 Extract transferable inspiration: color palette, material texture, shape silhouette, curve rhythm, motifs, structural logic, cultural mood and emotional tone.
 Translate these into a NEW original ${category} fashion design instead of copying the source object.
 Create a professional concept board: main area with model or product, side modules for inspiration translation, fabric/trim suggestions, color palette and styling suggestions. Use concise Chinese labels only where useful. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'styling':
-      return `0-3-year-old baby apparel styling plan generation task. One garment reference is provided.
+      return `Apparel styling plan generation task. One garment reference is provided.
 Create a complete styling outfit around the uploaded garment. The uploaded garment is the hero item and must remain recognizable.
 Build a full outfit with matching pieces, shoes, bag/accessories, hair/makeup mood and background. Add clean Chinese graphic copy titled "搭配思路" in 1-2 concise lines. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'linesketch':
-      return `Baby apparel technical flat drawing task. Reference garment provided.
+      return `Apparel technical flat drawing task. Reference garment provided.
 STYLE: Clean black vector line drawing on pure white background. No color fill, no shading, no texture.
 SHOW: seams, topstitching, darts, collar, cuffs, pockets, buttons or zippers, pleats, and all garment construction details. Front and back flat views side by side when possible. CAD-level precision. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'fabric':
       return `Fabric application design task. Apply the exact fabric style, texture, weave and color from the uploaded reference to ${category}.
 Keep garment silhouette, cuts, seams, structure and proportions unchanged. Output a clean professional flat-lay image on pure white background. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'trim':
-      return `Baby apparel trim application task. A trim or embellishment reference is provided. Avoid sharp, easily detached or unsafe small decorations.
+      return `Apparel trim application task. A trim or embellishment reference is provided. Avoid sharp, easily detached or unsafe small decorations.
 Show a detailed flat garment view of ${category} with the trim applied to the most suitable position. The trim must be clearly visible, structurally correct and well integrated. Pure white background. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     case 'extract11':
       return `Textile print extraction task. Analyze the uploaded garment image and isolate only the visible print, graphic artwork, text, embroidery motif, patch motif, or decorative pattern. Remove garment body, seams, folds, shadows, background and all non-print content. Rebuild the extracted artwork as a clean standalone design asset on pure white #FFFFFF background. Preserve motif shapes, stroke details, colors, spacing and composition.${custom}${controlBlock}`;
@@ -273,7 +273,7 @@ Show a detailed flat garment view of ${category} with the trim applied to the mo
 Analyze the garment structure, silhouette, style points and construction logic, then generate a professional pattern-making diagram.
 Pure white background. Pattern pieces drawn with clean thin black technical lines. Show seam lines, cutting lines with seam allowance, darts, pleats, tucks, notches and grain lines. Use clear Chinese labels for each piece. Keep output highly consistent with uploaded design reference. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
     default:
-      return `Baby apparel bestseller extension task for ages 0-3. Reference garment provided. Maintain about 85% similarity to the original garment and introduce only safe small creative variations in collar, cuff, pocket, placket, hem or snap treatment. White background, clean flat lay, professional baby clothing design quality. No sharp trims, long loose cords or detachable small parts. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
+      return `Apparel bestseller extension task. Reference garment provided. Maintain about 85% similarity to the original garment and introduce only safe small creative variations in collar, cuff, pocket, placket, hem or snap treatment. White background, clean flat lay, professional clothing design quality. No sharp trims, long loose cords or detachable small parts. Aspect ratio ${args.ratio}.${custom}${controlBlock}`;
   }
 }
 
@@ -291,11 +291,11 @@ export function buildDesigner2Prompt(args: {
   const custom = args.customPrompt.trim() ? `\nAdditional requirements: ${args.customPrompt.trim()}` : '';
   
   const styleMap: Record<string, string> = {
-    baby_onesie: 'baby onesie / romper, full body coverage, snap closures at crotch, long sleeves',
-    baby_oblique: 'baby oblique opening onesie with tie closure, traditional Chinese style, wrap front design',
-    baby_bodysuit: 'baby bodysuit / onesie, short or long sleeves, snap crotch, envelope neckline',
-    baby_set: 'baby two-piece set: top and pants, coordinated matching design',
-    custom: args.customStyle.trim() || 'baby garment'
+    baby_onesie: 'one-piece base-layer set, full body coverage, snap closures, long sleeves',
+    baby_oblique: 'oblique opening one-piece top with tie closure, traditional Chinese style, wrap front design',
+    baby_bodysuit: 'one-piece bodysuit base layer, short or long sleeves, snap closure, wide neckline',
+    baby_set: 'two-piece set: top and pants, coordinated matching design',
+    custom: args.customStyle.trim() || 'garment'
   };
   
   const patternMap: Record<string, string> = {
@@ -316,8 +316,8 @@ export function buildDesigner2Prompt(args: {
   const fabricDesc = args.fabric.trim() ? `Fabric: ${args.fabric.trim()}` : '';
   const weightDesc = args.fabricWeight.trim() ? `, Fabric weight: ${args.fabricWeight.trim()}g/m²` : '';
   
-  return `[BABY GARMENT DESIGN TASK]
-Design a baby garment based on the uploaded reference image.
+  return `[GARMENT DESIGN TASK]
+Design a garment based on the uploaded reference image.
 
 GARMENT STYLE: ${styleDesc}
 ${fabricDesc}${weightDesc}
@@ -329,13 +329,13 @@ REFERENCE GUIDELINES:
 - Keep key design features that define the original garment
 - Introduce creative changes in areas like collar, cuffs, pockets, placket, hem, or decorative elements
 - Maintain the overall silhouette and fit of the reference
-- Ensure the design is age-appropriate for babies (0-3 years)
-- Use soft, gentle colors suitable for baby clothing
+- Ensure the design fits the garment category and its target wearer
+- Use soft, gentle colors suitable for the garment
 
 OUTPUT REQUIREMENTS:
 - Clean professional flat-lay or product photography style
 - White or soft neutral background
-- High-end baby fashion quality
+- High-end fashion quality
 - No text, no labels, no logo, no watermark
 - Aspect ratio ${args.ratio}
 ${custom}`;
@@ -358,7 +358,7 @@ export function buildPosterPrompt(args: {
     : 'Chinese text';
   
   if (args.mode === 'clone') {
-    return `You are a world-class baby apparel brand creative director. Recreate and enhance the reference poster design.
+    return `You are a world-class apparel brand creative director. Recreate and enhance the reference poster design.
 Analyze reference poster visual DNA: layout structure, grid system, color palette, typography hierarchy, design motifs, decorative elements and mood.
 Integrate uploaded product image(s) into this recreated design. Preserve layout, composition and visual hierarchy from reference, but write new contextual fashion copy. Language: ${langRule}.${points} Professional poster quality. Aspect ratio ${args.ratio}.${custom}`;
   }
@@ -367,8 +367,8 @@ Integrate uploaded product image(s) into this recreated design. Preserve layout,
 Design an atmospheric and festive physical store window display for: ${args.holiday || 'seasonal campaign'}.
 Use real purchasable props, professional visual merchandising composition, clear focal point, layered depth, curated holiday color palette and realistic lighting. If product reference provided, showcase it prominently. ${points} Include holiday-appropriate signs inside the scene. ${langRule} on signage. Photorealistic frontal or bird's-eye complete window display. Aspect ratio ${args.ratio}.${custom}`;
   }
-  return `[BABY APPAREL COMMERCIAL MAIN IMAGE DESIGN TASK]
-Create a professional 0-3-year-old baby apparel main image using the uploaded product image(s) as the visual authority.
+  return `[APPAREL COMMERCIAL MAIN IMAGE DESIGN TASK]
+Create a professional apparel main image using the uploaded product image(s) as the visual authority.
 Product must remain recognizable and consistent. Build a professional composition with clean grid, premium typography, strong visual hierarchy, cinematic lighting, high-end background and elegant commercial aesthetic. ${points} ${langRule} for all text elements. The result must not look like amateur collage. Aspect ratio ${args.ratio}.${custom}`;
 }
 
@@ -382,11 +382,11 @@ export function buildDetailPagePrompt(args: {
   language: string;
 }): string {
   const roles = [
-    'Hero banner: full-bleed baby apparel product or age-appropriate baby/toddler photo with large headline and tagline overlay.',
+    'Hero banner: full-bleed apparel product or model photo with large headline and tagline overlay.',
     'Style introduction: product story, design concept and three feature points.',
     'Product highlights: macro detail close-ups, callout boxes and feature annotations.',
-    'Baby size/spec guide: month-age, height, weight and garment measurement table plus care instruction icons.',
-    'Baby outfit pairing: age-appropriate home, crawling, walking or outing scene with product callouts and color swatches.',
+    'Size/spec guide: size, height, weight and garment measurement table plus care instruction icons.',
+    'Outfit pairing: home, daily or outing scene with product callouts and color swatches.',
     'Brand footer: atmospheric lifestyle photo plus brand story typography block.'
   ];
   const custom = args.customPrompt.trim() ? `\nAdditional requirements: ${args.customPrompt.trim()}` : '';
@@ -434,8 +434,8 @@ ${screen.generationPrompt}
 
 Hard rules:
 - The product/garment must stay identical to the uploaded reference.
-- This product is for 0-3-year-old babies/toddlers. Any child shown must have age-appropriate proportions, posture, movement and a safe scene; never use an adult model or adultized styling.
-- Size information must use supplied baby size, month-age, height, weight and garment measurements. Never replace it with S/M/L adult sizing and never invent numbers.
+- Any model shown must have true-to-life proportions, natural posture and movement, decent styling and a safe scene.
+- Size information must use the supplied size, height, weight and garment measurements, and never invent numbers.
 - Never infer fiber composition from appearance. Only name cotton, wool, cashmere, silk, polyester, percentages, origin, functions or certifications when they are explicitly supplied by the user or a readable uploaded label.
 - When material facts are not supplied, describe only visible texture and construction, use a neutral “以实物洗标为准” note when needed, and omit specific composition claims.
 - Avoid medical, antibacterial, sleep-improving, therapy or absolute safety claims unless proven by a real uploaded label or document.
@@ -457,7 +457,7 @@ export function buildDetailPresetDeckBrief(args: {
   const preset = resolveDetailPreset(args.presetId, args.preset);
   const custom = args.customPrompt.trim() ? `\n补充要求：${args.customPrompt.trim()}` : '';
   return `
-你是0-3岁宝宝服饰详情页设计总监，请基于本地详情页预设输出一份页面生产说明。
+你是服饰详情页设计总监，请基于本地详情页预设输出一份页面生产说明。
 预设名称：${preset.name}
 整体风格：${preset.overallStyle}
 适用品类：${preset.suitableCategories}
@@ -473,14 +473,14 @@ export function buildDetailPresetDeckBrief(args: {
 4. ${Math.max(1, args.pageCount)} 页页面清单，每页写“页面目标 + 关键文案 + 生成注意事项”
 5. 需要补充的参考图
 6. 风险检查清单
-要求：聚焦商品卖点、页面结构和视觉执行，所有内容必须服务于当前宝宝服饰详情页生产。${custom}
+要求：聚焦商品卖点、页面结构和视觉执行，所有内容必须服务于当前服饰详情页生产。${custom}
 `.trim();
 }
 
 export function buildDetailLongImageAnalysisPrompt(): string {
   return `
-You are an expert e-commerce visual designer and 0-3-year-old baby apparel detail-page template analyst.
-Analyze the provided long detail page image slices from top to bottom and extract a reusable baby apparel business template as strict JSON.
+You are an expert e-commerce visual designer and apparel detail-page template analyst.
+Analyze the provided long detail page image slices from top to bottom and extract a reusable apparel business template as strict JSON.
 
 Return this exact JSON object shape:
 {
@@ -506,8 +506,8 @@ Return this exact JSON object shape:
 
 Rules:
 - Analyze each visible screen/section top to bottom and extract only reusable ecommerce detail-page content, layout and visual rules.
-- generationPrompt must be English and production-ready for recreating this template with a new baby apparel product.
-- Adapt any adult model, adult sizing or adult styling from the source into age-appropriate 0-3 baby/toddler content while preserving only the reusable layout and visual system.
+- generationPrompt must be English and production-ready for recreating this template with a new apparel product.
+- Adapt any model, sizing or styling from the source to the new product and its target wearer while preserving only the reusable layout and visual system.
 - Keep product replacement logic explicit: a new uploaded product should replace the original product while preserving the template layout.
 - displayType must be one of: model, product, text, graphic.
 - Return ONLY valid JSON. No markdown, no comments, no trailing explanation.
