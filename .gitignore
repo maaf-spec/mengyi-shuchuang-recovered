@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist-renderer/
+dist-electron/
+dist-portable/
+dist-portable-new/
+releases/
+
+# Local archives and duplicate projects
+*-便携包-*/
+*版本/
+pro-version/
+_archives/
+
+# Local tool and assistant state
+.workbuddy/
+.screenshots/
+.runtime-backups/
+*.log
+.DS_Store
+
+# Generated archives and historical scratch files
+*.zip
+before-trae-work*.diff
+ui-design-system.html
+ui-preview-new.html
+ui-prototype.html
